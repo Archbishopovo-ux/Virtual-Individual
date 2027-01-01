@@ -1,0 +1,599 @@
+{
+  "repository": "https://github.com/Yuuyuko-uu/dsh-fish-memory",
+  "commit": "eb766be1542ff928a731636dba7e1e79a27f8339",
+  "path": "lib/index.js",
+  "sourceSha256": "f66910c173b3be0ac960d23aa1bacc857709deb8169e3485a6e1d9815cd49830",
+  "generatedSha256": "d4d45db1111ed0970153c13bf587fbe888cf550eeed6176989cba5388371dbe8",
+  "profile": "read-only owner projection; no utterance-history learning; no queryGate; per-instance caches",
+  "declarations": [
+    {
+      "names": [
+        "DAY"
+      ],
+      "startLine": 39,
+      "endLine": 39,
+      "startUtf16": 1696,
+      "endUtf16": 1716,
+      "sha256": "c0922938aea34c88bdfa4695670283576c00c3c71547b3e766f712271879e9ee",
+      "adapted": false
+    },
+    {
+      "names": [
+        "DEFAULT_POLICY"
+      ],
+      "startLine": 71,
+      "endLine": 92,
+      "startUtf16": 2971,
+      "endUtf16": 3783,
+      "sha256": "4fe15846f16d0f8c3960e94a842e7e6dda92222a1d1b2ebb634d7a0ded38c99b",
+      "adapted": false
+    },
+    {
+      "names": [
+        "clampNum"
+      ],
+      "startLine": 117,
+      "endLine": 119,
+      "startUtf16": 5863,
+      "endUtf16": 5934,
+      "sha256": "e1b93f5ee11bbb1a74c620c6389a9882d28d52295589bcbbb2c0759cef139501",
+      "adapted": false
+    },
+    {
+      "names": [
+        "HAN_STOPS"
+      ],
+      "startLine": 1702,
+      "endLine": 1703,
+      "startUtf16": 60974,
+      "endUtf16": 61168,
+      "sha256": "344a55075060f0ab75818957023c1446ec0f126bb4c692a42b20844bcbce68ba",
+      "adapted": false
+    },
+    {
+      "names": [
+        "EN_STOPS"
+      ],
+      "startLine": 1704,
+      "endLine": 1704,
+      "startUtf16": 61169,
+      "endUtf16": 61316,
+      "sha256": "21525f69cef9390805f0edc1c37559e8b894379bebe5728435a044054ff1eb8a",
+      "adapted": false
+    },
+    {
+      "names": [
+        "normalize"
+      ],
+      "startLine": 1706,
+      "endLine": 1706,
+      "startUtf16": 61318,
+      "endUtf16": 61390,
+      "sha256": "4b9234c1913fe1a08aab17cacaed5f7cf05911fbc30cc98f74f7e2144f9d6d9f",
+      "adapted": false
+    },
+    {
+      "names": [
+        "切词缓存"
+      ],
+      "startLine": 1712,
+      "endLine": 1712,
+      "startUtf16": 61561,
+      "endUtf16": 61583,
+      "sha256": "c3d8f823a91a37b1fa08d89beb58f34ef2468a098bb7898b75b494403dc82b06",
+      "adapted": false
+    },
+    {
+      "names": [
+        "切词缓存上限"
+      ],
+      "startLine": 1713,
+      "endLine": 1713,
+      "startUtf16": 61584,
+      "endUtf16": 61603,
+      "sha256": "018397f87e39ff61738c86ee0170c5a025cf78187556306c248a4aca15da258b",
+      "adapted": false
+    },
+    {
+      "names": [
+        "中文片段"
+      ],
+      "startLine": 1716,
+      "endLine": 1723,
+      "startUtf16": 61646,
+      "endUtf16": 61861,
+      "sha256": "ef08f33132e05c4f2ff4791e3c9e82b1ca88b2dc2578ea1e6d961f13e6a372af",
+      "adapted": false
+    },
+    {
+      "names": [
+        "词表"
+      ],
+      "startLine": 1740,
+      "endLine": 1740,
+      "startUtf16": 62403,
+      "endUtf16": 62416,
+      "sha256": "461b9cbcf2b76899fabca7b4e70f6c2891fa249bfb5b4638e023e6099772b0e9",
+      "adapted": true
+    },
+    {
+      "names": [
+        "词表最长"
+      ],
+      "startLine": 1741,
+      "endLine": 1741,
+      "startUtf16": 62457,
+      "endUtf16": 62469,
+      "sha256": "d80d640ca805020467b0ab49914643bad430fe94fda39ee4ae922826d53c48bf",
+      "adapted": true
+    },
+    {
+      "names": [
+        "装词表"
+      ],
+      "startLine": 1743,
+      "endLine": 1760,
+      "startUtf16": 62484,
+      "endUtf16": 62880,
+      "sha256": "7abcd9e3a63fea4f1865f0c34a40e1a78e31481de3406281aabe013a1fdb6166",
+      "adapted": true
+    },
+    {
+      "names": [
+        "词频表"
+      ],
+      "startLine": 1778,
+      "endLine": 1778,
+      "startUtf16": 63464,
+      "endUtf16": 63478,
+      "sha256": "1d47d8b673843af481a3a9d9cece20e8da13079f50c778704fbee5bedb58e3eb",
+      "adapted": true
+    },
+    {
+      "names": [
+        "装词频"
+      ],
+      "startLine": 1780,
+      "endLine": 1794,
+      "startUtf16": 63526,
+      "endUtf16": 63868,
+      "sha256": "6cb60fe8fd28f4b353da9305fa51986b14de7940cf972c88861a41d6447817d1",
+      "adapted": true
+    },
+    {
+      "names": [
+        "通用稀有"
+      ],
+      "startLine": 1798,
+      "endLine": 1804,
+      "startUtf16": 63952,
+      "endUtf16": 64083,
+      "sha256": "904fbbec1a2e940a327653fa59357e009a6d9926c41fc8440c84c312046e1ddb",
+      "adapted": false
+    },
+    {
+      "names": [
+        "通用门槛"
+      ],
+      "startLine": 1812,
+      "endLine": 1812,
+      "startUtf16": 64372,
+      "endUtf16": 64388,
+      "sha256": "fcca63fe44eba09f1ac88ef2d0f02e56bf2afa282fd76206878e8eb8587e2fce",
+      "adapted": false
+    },
+    {
+      "names": [
+        "算线索"
+      ],
+      "startLine": 1813,
+      "endLine": 1813,
+      "startUtf16": 64389,
+      "endUtf16": 64423,
+      "sha256": "167e25b281d87b21faf8ccde475b047be69f10846fa0df356bcec2050a6fdde2",
+      "adapted": false
+    },
+    {
+      "names": [
+        "正文价"
+      ],
+      "startLine": 1816,
+      "endLine": 1816,
+      "startUtf16": 64499,
+      "endUtf16": 64514,
+      "sha256": "ce905e38c60c67f29dbccd4e3a46a9c42260f467815bda550512f676c02ac8c0",
+      "adapted": false
+    },
+    {
+      "names": [
+        "片价"
+      ],
+      "startLine": 1818,
+      "endLine": 1818,
+      "startUtf16": 64554,
+      "endUtf16": 64568,
+      "sha256": "6ea07c38bb777df747e700304e37263fd3f9e5614b67b71df00c86037df58b45",
+      "adapted": false
+    },
+    {
+      "names": [
+        "扩词集缓存"
+      ],
+      "startLine": 1828,
+      "endLine": 1828,
+      "startUtf16": 64874,
+      "endUtf16": 64897,
+      "sha256": "f5eb827d6738df4b0ea112b7238fb484a83f928cfaa7ad38cb7a542c146bbc3a",
+      "adapted": false
+    },
+    {
+      "names": [
+        "扩词集上限"
+      ],
+      "startLine": 1829,
+      "endLine": 1829,
+      "startUtf16": 64898,
+      "endUtf16": 64916,
+      "sha256": "b069a2e57d4a20d9d0b2e6d067122dc76b26a4d0f98e6f7bacb495ac0aafdff8",
+      "adapted": false
+    },
+    {
+      "names": [
+        "扩词集"
+      ],
+      "startLine": 1830,
+      "endLine": 1848,
+      "startUtf16": 64917,
+      "endUtf16": 65451,
+      "sha256": "89fa9a566ac187c6c80f9a6d239fe2f671c4051d41fe1d26cd62ad277c7e3cd4",
+      "adapted": false
+    },
+    {
+      "names": [
+        "HAN_STOPS单"
+      ],
+      "startLine": 1851,
+      "endLine": 1851,
+      "startUtf16": 65502,
+      "endUtf16": 65561,
+      "sha256": "c00006917e868021cde98330b8724552d64b69b714b79fa23d741a3e261822b6",
+      "adapted": false
+    },
+    {
+      "names": [
+        "是单字虚词"
+      ],
+      "startLine": 1852,
+      "endLine": 1852,
+      "startUtf16": 65562,
+      "endUtf16": 65619,
+      "sha256": "d5bd9c9d9fd16d5f0beb2df12fba69bfce7f6ec7dd8964795d06e4c88aaff46b",
+      "adapted": false
+    },
+    {
+      "names": [
+        "老分词"
+      ],
+      "startLine": 1855,
+      "endLine": 1867,
+      "startUtf16": 65664,
+      "endUtf16": 66039,
+      "sha256": "acd386fec78998aba79733f83eb64a8782280a19e13193c1fee32934d6a39173",
+      "adapted": false
+    },
+    {
+      "names": [
+        "分词"
+      ],
+      "startLine": 1872,
+      "endLine": 1897,
+      "startUtf16": 66168,
+      "endUtf16": 66822,
+      "sha256": "314ea4390619aa9b23ba37af3a092a1114b350a20fb6ca12fb74ba8961a2d291",
+      "adapted": false
+    },
+    {
+      "names": [
+        "tokenize"
+      ],
+      "startLine": 1899,
+      "endLine": 1907,
+      "startUtf16": 66824,
+      "endUtf16": 67027,
+      "sha256": "5f13091098f9b4eed907ccebe3b6cc57adf125c02ccb0f9464f436898301659b",
+      "adapted": false
+    },
+    {
+      "names": [
+        "当前被丢"
+      ],
+      "startLine": 1932,
+      "endLine": 1932,
+      "startUtf16": 67888,
+      "endUtf16": 67903,
+      "sha256": "fddb8d99918fd387ad3f8d27d292915c91ab74f0ff57bb0f6abf23ff69966aed",
+      "adapted": false
+    },
+    {
+      "names": [
+        "当前搭配版本"
+      ],
+      "startLine": 1933,
+      "endLine": 1933,
+      "startUtf16": 67944,
+      "endUtf16": 67960,
+      "sha256": "0b3fec3f0ae175a0a24f16d89917f0d7d8ea72c1aef0fae34175a48e75ad638a",
+      "adapted": false
+    },
+    {
+      "names": [
+        "切词缓存2"
+      ],
+      "startLine": 1940,
+      "endLine": 1940,
+      "startUtf16": 68157,
+      "endUtf16": 68180,
+      "sha256": "e4b3630b760f26f5a07f616536937890fa43ad02ec995120208fdc3e0f6d84fc",
+      "adapted": false
+    },
+    {
+      "names": [
+        "切词缓存2上限"
+      ],
+      "startLine": 1941,
+      "endLine": 1941,
+      "startUtf16": 68208,
+      "endUtf16": 68228,
+      "sha256": "09aaac56d8307fd6895738d25437e9a2f2bbefd9bfc9fcb3646d5d0aece20e95",
+      "adapted": false
+    },
+    {
+      "names": [
+        "切词"
+      ],
+      "startLine": 1943,
+      "endLine": 1981,
+      "startUtf16": 68230,
+      "endUtf16": 69468,
+      "sha256": "e385f5b4618222d088601479f789be656769157687a0eec4abcf8e2c79078738",
+      "adapted": false
+    },
+    {
+      "names": [
+        "词面缓存"
+      ],
+      "startLine": 2013,
+      "endLine": 2013,
+      "startUtf16": 70634,
+      "endUtf16": 70656,
+      "sha256": "3a1a59662bc1c785e9408f500c19191fe3f6739f8e76bcbb5162ef951579f223",
+      "adapted": false
+    },
+    {
+      "names": [
+        "词面缓存上限"
+      ],
+      "startLine": 2014,
+      "endLine": 2014,
+      "startUtf16": 70657,
+      "endUtf16": 70676,
+      "sha256": "4cc1c2aeaa0e747ec2f5f1f976dd09805bf50e86ad2ce419f88ee4245ca2c39e",
+      "adapted": false
+    },
+    {
+      "names": [
+        "词面"
+      ],
+      "startLine": 2016,
+      "endLine": 2031,
+      "startUtf16": 70678,
+      "endUtf16": 71103,
+      "sha256": "08954e88446ddc1d6b09268922e315b00387b2a6323bfe12947b96c4b2a74f6a",
+      "adapted": false
+    },
+    {
+      "names": [
+        "记忆词集缓存"
+      ],
+      "startLine": 2037,
+      "endLine": 2037,
+      "startUtf16": 71266,
+      "endUtf16": 71290,
+      "sha256": "cfaa29a540b2f7df4bb5f1bfed7bf614d6fa43a05030d278bf0ecfa32c65f4d7",
+      "adapted": false
+    },
+    {
+      "names": [
+        "记忆词集上限"
+      ],
+      "startLine": 2038,
+      "endLine": 2038,
+      "startUtf16": 71291,
+      "endUtf16": 71310,
+      "sha256": "165fe72663d532237e5022285eabe507d718a2f7e5ee207a5b870010befe0dc4",
+      "adapted": false
+    },
+    {
+      "names": [
+        "记忆词集"
+      ],
+      "startLine": 2040,
+      "endLine": 2055,
+      "startUtf16": 71312,
+      "endUtf16": 71733,
+      "sha256": "9278ac4b458c0a1962d66c3ad8f5cfed8f80b22a5b7c9953c6ba15f46dcd3b2d",
+      "adapted": false
+    },
+    {
+      "names": [
+        "稀有缓存"
+      ],
+      "startLine": 2059,
+      "endLine": 2059,
+      "startUtf16": 71822,
+      "endUtf16": 71853,
+      "sha256": "4c968cf638b6965be19468b4f247fce8f92ad1467024c42496d2ee047814b0bb",
+      "adapted": false
+    },
+    {
+      "names": [
+        "稀有表"
+      ],
+      "startLine": 2061,
+      "endLine": 2078,
+      "startUtf16": 71855,
+      "endUtf16": 72526,
+      "sha256": "e67f8544d2e025e80b0521ab2e998b811fa8d6382937d790a0dfe0af37a6f205",
+      "adapted": false
+    },
+    {
+      "names": [
+        "稀有度"
+      ],
+      "startLine": 2087,
+      "endLine": 2098,
+      "startUtf16": 72857,
+      "endUtf16": 73336,
+      "sha256": "583fa97dcd408da38a41cae1860ed303de99ab94452f44e6c093a97723cef99a",
+      "adapted": false
+    },
+    {
+      "names": [
+        "拿尺"
+      ],
+      "startLine": 2115,
+      "endLine": 2123,
+      "startUtf16": 73828,
+      "endUtf16": 74057,
+      "sha256": "c0fe264709dc78fe311736019825c3886061c7862bc114f76ac99d6ee3961379",
+      "adapted": true
+    },
+    {
+      "names": [
+        "装搭配"
+      ],
+      "startLine": 2213,
+      "endLine": 2223,
+      "startUtf16": 76026,
+      "endUtf16": 76202,
+      "sha256": "5d312d9ee4709d7831890f2de48d014008ed9a105423ff613325abcb4fede63d",
+      "adapted": true
+    },
+    {
+      "names": [
+        "问句信息量"
+      ],
+      "startLine": 2254,
+      "endLine": 2268,
+      "startUtf16": 77116,
+      "endUtf16": 77561,
+      "sha256": "65cab7271f717ed90fd858a485bc68945c40fd881aee3b0b1c422440a0ec984a",
+      "adapted": true
+    },
+    {
+      "names": [
+        "TIME_CUES"
+      ],
+      "startLine": 2270,
+      "endLine": 2276,
+      "startUtf16": 77563,
+      "endUtf16": 77777,
+      "sha256": "e1c731a3f3f683f669ab84a03e14df0dc22f48562a3dfe0e82de475ed847bf34",
+      "adapted": false
+    },
+    {
+      "names": [
+        "时间加权"
+      ],
+      "startLine": 2278,
+      "endLine": 2278,
+      "startUtf16": 77779,
+      "endUtf16": 77795,
+      "sha256": "f84dd6ef85cdf69fe63af24cbb8df7f75ae8ea11f34f8903897857f98cd8cdbe",
+      "adapted": false
+    },
+    {
+      "names": [
+        "鲜活度"
+      ],
+      "startLine": 2287,
+      "endLine": 2307,
+      "startUtf16": 78166,
+      "endUtf16": 79211,
+      "sha256": "5667486356a6d1ad143779b24ad5b4f54ad1cfb255a80fb70be3801431f76c2f",
+      "adapted": false
+    },
+    {
+      "names": [
+        "timeCueRange"
+      ],
+      "startLine": 2309,
+      "endLine": 2312,
+      "startUtf16": 79213,
+      "endUtf16": 79319,
+      "sha256": "9714e85f13d075e09962f037820bce821b5a36118c972ed18d14ab91f15676dd",
+      "adapted": false
+    },
+    {
+      "names": [
+        "evaluate"
+      ],
+      "startLine": 2314,
+      "endLine": 2419,
+      "startUtf16": 79321,
+      "endUtf16": 83529,
+      "sha256": "3bc102eab179adc9e5f5ea8f0fec26b955715834c9f4d114fa0177aa042c5528",
+      "adapted": false
+    },
+    {
+      "names": [
+        "词集"
+      ],
+      "startLine": 2444,
+      "endLine": 2447,
+      "startUtf16": 84368,
+      "endUtf16": 84435,
+      "sha256": "f671727ac617bdb9ab637163e4aedcc40770fb4cb5efa7358a72e638f9562faf",
+      "adapted": false
+    },
+    {
+      "names": [
+        "像度"
+      ],
+      "startLine": 2449,
+      "endLine": 2459,
+      "startUtf16": 84469,
+      "endUtf16": 84790,
+      "sha256": "e298cec54a2b8a3911ace6d5a3cebdb4e92482c71cb8c8b353982674f3585d25",
+      "adapted": false
+    },
+    {
+      "names": [
+        "召回重复门槛"
+      ],
+      "startLine": 2576,
+      "endLine": 2576,
+      "startUtf16": 88368,
+      "endUtf16": 88386,
+      "sha256": "1acb0fa0db1e1615c59530d738b31dd34eaa3652f2335e2fba682fcc6b86a23d",
+      "adapted": false
+    },
+    {
+      "names": [
+        "recall"
+      ],
+      "startLine": 2578,
+      "endLine": 2797,
+      "startUtf16": 88388,
+      "endUtf16": 95772,
+      "sha256": "c59c1166d0991bfcb3788fe1bf32e6b9955a79e5a2f8279e8d5d3dc4b435b070",
+      "adapted": false
+    }
+  ],
+  "assets": {
+    "词典.txt": "89e875519503467385217f46fa016adc7f09e0c787b7cdcdc48fa77019fccc65",
+    "词频.txt": "ade46a10049e0005a716a7db90de7184a9803fd00f4f49cb6b739540d0f542fe",
+    "词典-来源.txt": "2e0adbdca8138191c8dc413c79d78c28cd496972f078f5bec05e41171b3432c8",
+    "LICENSE": "4540e9f1ee3700b661e13642e1390c81ed4c153f33d4984505fbf48e4ba0e883"
+  }
+}

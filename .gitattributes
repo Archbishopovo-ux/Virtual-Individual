@@ -1,0 +1,9 @@
+# Preserve validated source byte sequences on all platforms; local line-end preferences must not rewrite them.
+native/** -text
+packages/** -text
+scripts/** -text
+test/** -text
+docs/receipts/vi010-r16/** -text
+docs/receipts/vi010-r17/** -text
+docs/architecture/VI-R17-MIGRATION-20261231.md -text
+docs/receipts/vi010-r18/** -text

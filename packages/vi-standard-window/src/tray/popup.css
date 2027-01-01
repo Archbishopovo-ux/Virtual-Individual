@@ -1,0 +1,145 @@
+/* VI 托盘右键自绘菜单 · 独立弹层视图
+   两套外观直接取 vi-base-ui/src/styles/tokens.css 的语义色：
+   - 标准（[data-theme="standard"]）：--surface-2 #F4F2EE 浅暖灰底 / --ink #2A1F1C 墨色 / --red #9A4540 危险动作；
+   - Sirius（[data-theme="sirius"]）：--sirius-surface #121212 深色 / --sirius-ink #EFEFEF 暖灰字 / --sirius-red #D2A0A6 原粉红强调。
+   统一 1px 细线；所有原生按钮外观清掉，只用自绘 :focus 细边，不出现系统蓝灰高亮。 */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+#main { width: 100%; height: 100%; }
+.vi-tray-menu {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 5px 0;                 /* 上下 5 + 上下边框 1px×2；与 tray/popup_model.rs 的 210 DIP 对齐 */
+  overflow: hidden;
+  border: 1px solid #D6D4CF;
+  border-radius: 8px;
+  background: #F4F2EE;            /* tokens --surface-2 */
+  color: #2A1F1C;                 /* tokens --ink */
+  font-family: "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei UI",
+    "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0;
+  outline: none;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.vi-tray-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex: 0 0 36px;                 /* MENU_ITEM_HEIGHT_DIP */
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  outline: none;
+  cursor: default;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.vi-tray-item::selection { background: transparent; }
+.vi-tray-item:hover:not(:disabled) { background: rgba(42, 31, 28, 0.06); }
+.vi-tray-item:focus,
+.vi-tray-item:focus-visible {
+  outline: 2px solid #2A1F1C;     /* 自绘墨色焦点边；无系统蓝 */
+  outline-offset: -2px;
+  background: rgba(42, 31, 28, 0.06);
+}
+.vi-tray-item[data-danger="true"] { color: #9A4540; }      /* tokens --red */
+.vi-tray-item[data-danger="true"]:hover:not(:disabled),
+.vi-tray-item[data-danger="true"]:focus,
+.vi-tray-item[data-danger="true"]:focus-visible {
+  background: rgba(154, 69, 64, 0.10);                      /* tokens --red 10% */
+}
+.vi-tray-item:disabled {
+  color: rgba(110, 110, 116, 0.45);                         /* tokens --ink-quiet 淡化 */
+  background: transparent;
+}
+.vi-tray-status {
+  color: #6E6E74;                 /* tokens --ink-quiet：只读真实世界状态 */
+  font-size: 12px;
+  pointer-events: none;
+  cursor: default;
+}
+.vi-tray-sep {
+  box-sizing: border-box;
+  flex: 0 0 9px;                  /* MENU_SEPARATOR_HEIGHT_DIP */
+  width: 100%;
+  height: 9px;
+  margin: 0;
+  padding: 4px 10px;
+  pointer-events: none;
+}
+.vi-tray-sep::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;                    /* 统一细线 */
+  background: rgba(42, 31, 28, 0.12);
+}
+
+/* Sirius 深色外观（同名令牌见 tokens.css 的 --sirius-* 段） */
+.vi-tray-menu[data-theme="sirius"] {
+  background: #121212;            /* tokens --sirius-surface */
+  color: #EFEFEF;                 /* tokens --sirius-ink */
+  border-color: rgba(193, 193, 193, 0.24);  /* tokens --sirius-line */
+}
+.vi-tray-menu[data-theme="sirius"] .vi-tray-item:hover:not(:disabled),
+.vi-tray-menu[data-theme="sirius"] .vi-tray-item:focus,
+.vi-tray-menu[data-theme="sirius"] .vi-tray-item:focus-visible {
+  background: rgba(255, 255, 255, 0.07);    /* tokens --sirius-hover */
+}
+.vi-tray-menu[data-theme="sirius"] .vi-tray-item:focus,
+.vi-tray-menu[data-theme="sirius"] .vi-tray-item:focus-visible {
+  outline: 2px solid #D2A0A6;               /* tokens --sirius-red：原粉红强调 */
+  outline-offset: -2px;
+}
+.vi-tray-menu[data-theme="sirius"] .vi-tray-item[data-danger="true"] {
+  color: #D2A0A6;
+}
+.vi-tray-menu[data-theme="sirius"] .vi-tray-item[data-danger="true"]:hover:not(:disabled),
+.vi-tray-menu[data-theme="sirius"] .vi-tray-item[data-danger="true"]:focus,
+.vi-tray-menu[data-theme="sirius"] .vi-tray-item[data-danger="true"]:focus-visible {
+  background: rgba(210, 160, 166, 0.12);
+}
+.vi-tray-menu[data-theme="sirius"] .vi-tray-item:disabled {
+  color: rgba(236, 232, 224, 0.30);         /* 暖灰字 --sirius-ink-2 的禁用淡化 */
+  background: transparent;
+}
+.vi-tray-menu[data-theme="sirius"] .vi-tray-status {
+  color: rgba(236, 232, 224, 0.62);         /* tokens --sirius-ink-2 */
+}
+.vi-tray-menu[data-theme="sirius"] .vi-tray-sep::after {
+  background: rgba(193, 193, 193, 0.24);    /* 同一细线令牌 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vi-tray-menu, .vi-tray-item { transition: none !important; animation: none !important; }
+}

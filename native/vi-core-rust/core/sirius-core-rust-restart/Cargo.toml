@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/sirius-core-subject"]
+resolver = "2"

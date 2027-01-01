@@ -1,0 +1,197 @@
+/* Q6 native Seen standard R2 error surfaces (independent resource).
+ * Locked tokens & visual rules adopted from verified Q6 static candidate
+ * (reference/Q6-STATIC-COLOR-TOKENS.css, reference/Q6-STATIC-VISUAL.css).
+ * Does not select Sirius selectors, .say flex-wrap, retry, receipt or Q15 classes.
+ */
+
+:root {
+  /* 白卡：白底 + 左 3px #C99476 色条 */
+  --q6-error-card-bg: #FFFFFF;
+  --q6-error-card-rule-width: 3px;
+  --q6-error-card-rule-color: #C99476;
+  /* 白卡细边框（浅色香槟金描边，色条用不透明 #C99476 表达 3px 左条） */
+  --q6-error-card-border-color: rgba(201, 148, 118, 0.38);
+  /* 主色：主要动作/强调文本 */
+  --q6-error-primary-action-color: #A26B4D;
+  /* 顶胶囊：描边 + 文字色 */
+  --q6-error-pill-border-color: rgba(201, 148, 118, 0.56);
+  --q6-error-pill-text-color: #8C5A3F;
+}
+
+body:is([data-theme="light"], :not([data-theme])) #win .q6-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  flex: none;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body:is([data-theme="light"], :not([data-theme])) #win .q6-stack[hidden] {
+  display: none !important;
+}
+
+/* 顶胶囊：champagne 描边与文字色 */
+body:is([data-theme="light"], :not([data-theme])) #win .q6-top-pill {
+  align-self: flex-start;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: inline-block;
+  border-radius: 999px;
+  border: 1px solid var(--q6-error-pill-border-color);
+  background: var(--q6-error-card-bg);
+  color: var(--q6-error-pill-text-color);
+  font: 500 12px/1.5 var(--font-ui);
+  padding: 4px 12px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  margin: 0;
+}
+
+/* 白卡：白底、左 3px #C99476 实色条、浅色外框 */
+body:is([data-theme="light"], :not([data-theme])) #win .q6-error-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  background: var(--q6-error-card-bg);
+  border: 1px solid var(--q6-error-card-border-color);
+  border-left: var(--q6-error-card-rule-width) solid var(--q6-error-card-rule-color);
+  border-radius: 12px;
+  padding: 10px 12px 10px 13px;
+  color: var(--ink);
+  font: 400 13px/1.55 var(--font-ui);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+body:is([data-theme="light"], :not([data-theme])) #win .q6-error-card-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+body:is([data-theme="light"], :not([data-theme])) #win .q6-error-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* 卡内真实动作：主色 #A26B4D（禁用态降对比） */
+body:is([data-theme="light"], :not([data-theme])) #win button.q6-error-action {
+  appearance: none;
+  border: 1px solid rgba(162, 107, 77, 0.36);
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--q6-error-primary-action-color);
+  font: 500 12px/1.4 var(--font-ui);
+  padding: 4px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+body:is([data-theme="light"], :not([data-theme])) #win button.q6-error-action:hover:not(:disabled) {
+  border-color: var(--q6-error-primary-action-color);
+  background: rgba(201, 148, 118, 0.10);
+}
+body:is([data-theme="light"], :not([data-theme])) #win button.q6-error-action:focus-visible {
+  outline: 2px solid var(--q6-error-primary-action-color);
+  outline-offset: 2px;
+}
+body:is([data-theme="light"], :not([data-theme])) #win button.q6-error-action:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* 普通队列 / 能力边界中性面（非香槟金报错面） */
+body:is([data-theme="light"], :not([data-theme])) #win .q6-neutral-notice {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink-2);
+  font: 400 12px/1.5 var(--font-ui);
+  padding: 7px 11px;
+  overflow-wrap: anywhere;
+}
+body:is([data-theme="light"], :not([data-theme])) #win .q6-neutral-notice-text {
+  flex: 1 1 180px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body:is([data-theme="light"], :not([data-theme])) #win button.q6-neutral-action {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--ink-2);
+  font: 500 11px/1.4 var(--font-ui);
+  padding: 3px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+}
+body:is([data-theme="light"], :not([data-theme])) #win button.q6-neutral-action:focus-visible {
+  outline: 2px solid var(--ink-2);
+  outline-offset: 2px;
+}
+body:is([data-theme="light"], :not([data-theme])) #win button.q6-neutral-action:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* 未投影到 Q6 报错面的原始 quiet notice（turn_notice / 非 toast announcement 等）：
+ * 移到 .say 外的 stack 内，保持原文与 role=status，不再触发 .say:has(...) 挤压。
+ * 覆盖 r2_source_host.css 的 .source-authority-notice { flex:1 0 100% }（列向 flex 下 100% 会变成高度基准）。 */
+body:is([data-theme="light"], :not([data-theme])) #win .q6-stack > .source-authority-notice {
+  flex: none;
+  align-self: stretch;
+  width: 100%;
+  margin: 0;
+  padding: 4px 8px;
+  font: 400 11px/1.5 var(--font-ui);
+  color: var(--ink-quiet);
+  background: transparent;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+body:is([data-theme="light"], :not([data-theme])) #win .q6-stack > .source-authority-notice[hidden] {
+  display: none !important;
+}
+
+/* 空会话态：#talk 在原样式 display:none（.win[data-state="empty"] .talk），
+ * 由桥把 stack 挂到 .face 内、#emptyState 之前；margin-top 86px 对齐 VI 球让位区。 */
+body:is([data-theme="light"], :not([data-theme])) #win[data-state="empty"] .face > .q6-stack {
+  align-self: center;
+  width: calc(100% - 36px);
+  margin: 86px 18px 0;
+  flex: none;
+}
+
+@media (forced-colors: active) {
+  body:is([data-theme="light"], :not([data-theme])) #win .q6-error-card {
+    border: 1px solid CanvasText;
+    border-left: var(--q6-error-card-rule-width) solid Highlight;
+    forced-color-adjust: none;
+  }
+  body:is([data-theme="light"], :not([data-theme])) #win .q6-top-pill {
+    border-color: ButtonText;
+    color: ButtonText;
+  }
+  body:is([data-theme="light"], :not([data-theme])) #win button.q6-error-action,
+  body:is([data-theme="light"], :not([data-theme])) #win button.q6-neutral-action {
+    border-color: ButtonText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:is([data-theme="light"], :not([data-theme])) #win .q6-stack *,
+  body:is([data-theme="light"], :not([data-theme])) #win .q6-stack {
+    transition: none !important;
+    animation: none !important;
+  }
+}

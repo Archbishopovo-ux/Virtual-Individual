@@ -1,0 +1,34 @@
+{
+  "schema": "vi-continuity-reentry-config/v1",
+  "enabled": false,
+  "subjectId": "template-individual",
+  "qualifiedBy": "explicit-config",
+  "allowedSessions": [],
+  "expectedPreset": "vi-active",
+  "recoveryDir": null,
+  "sidecarDir": null,
+  "forbiddenPrefixes": [
+    "%USERPROFILE%/.dsh/profiles/desktop"
+  ],
+  "budget": {
+    "budgetChars": 1600,
+    "budgetTokens": 1600,
+    "itemCap": 5,
+    "statementCapChars": 240,
+    "indexCap": 12
+  },
+  "limits": {
+    "maxAssemble": 1,
+    "maxTurnsToConfirm": 3
+  },
+  "section": {
+    "name": "vi:continuity-reentry",
+    "order": 9500,
+    "channel": "section"
+  },
+  "observer": {
+    "scope": "plugin",
+    "globalFallback": false
+  },
+  "note": "默认 disabled。启用前必须填写 allowedSessions / recoveryDir / sidecarDir（真值不入库）；recoveryDir 必须位于独立目录，绝不可落在 sidecarDir 之内。forbiddenPrefixes 沿用 M5 口径。"
+}

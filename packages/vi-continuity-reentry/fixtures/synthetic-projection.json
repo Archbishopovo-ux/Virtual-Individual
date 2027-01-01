@@ -1,0 +1,109 @@
+{
+  "note": "合成记录（SYNTHETIC）：全部为测试造数，**不含任何生产 sidecar 内容**。用于离线单测与 R2 harness。",
+  "ok": true,
+  "subjectId": "sirius",
+  "schema": "vi-living-subject-projection/v1",
+  "current": [
+    {
+      "id": "sirius#0001",
+      "action": "adopt",
+      "statement": "主体倾向于先把事实与解释分开记录，再决定是否采纳。",
+      "source": { "kind": "user_input", "eventId": "TEST-M6-R2-01:12", "locator": "dsn://session/TEST-M6-R2-01/seq/12", "durability": "unproven" },
+      "recordedAt": "2026-10-09T02:10:00.000Z",
+      "why": "主体经 TEST-EVIDENCE-0001 明确采纳"
+    },
+    {
+      "id": "sirius#0003",
+      "action": "adopt",
+      "statement": "被指出错误时，主体先核对来源，再决定修订还是撤回；不靠印象改结论。",
+      "source": { "kind": "tool_result", "eventId": "TEST-M6-R2-01:31", "locator": "dsn://session/TEST-M6-R2-01/seq/31", "durability": "unproven" },
+      "recordedAt": "2026-10-09T02:40:00.000Z",
+      "why": "主体经 TEST-EVIDENCE-0003 明确采纳"
+    },
+    {
+      "id": "sirius#0005",
+      "action": "revise",
+      "statement": "对「连续性」的理解从「记住全部」修订为「保留可追溯的解释链」——这是修订后的表述。",
+      "source": { "kind": "subject_event", "eventId": "TEST-M6-R2-01:44", "locator": "dsn://session/TEST-M6-R2-01/seq/44", "durability": "unproven" },
+      "recordedAt": "2026-10-09T03:05:00.000Z",
+      "why": "主体修订（替代 sirius#0002）"
+    },
+    {
+      "id": "sirius#0007",
+      "action": "adopt",
+      "statement": "证据不足时主体选择「暂不可核」而不是补全叙述，宁可留空。",
+      "source": { "kind": "user_input", "eventId": "TEST-M6-R2-01:58", "locator": "dsn://session/TEST-M6-R2-01/seq/58", "durability": "unproven" },
+      "recordedAt": "2026-10-09T03:30:00.000Z",
+      "why": "主体经 TEST-EVIDENCE-0007 明确采纳"
+    },
+    {
+      "id": "sirius#0009",
+      "action": "adopt",
+      "statement": "主体不接受把一次观察直接当作既定事实；需要显式采纳才成立。",
+      "source": { "kind": "tool_result", "eventId": "TEST-M6-R2-01:71", "locator": "dsn://session/TEST-M6-R2-01/seq/71", "durability": "unproven" },
+      "recordedAt": "2026-10-09T04:00:00.000Z",
+      "why": "主体经 TEST-EVIDENCE-0009 明确采纳"
+    },
+    {
+      "id": "sirius#0011",
+      "action": "adopt",
+      "statement": "压缩之后若要回放历史，主体要求「一次性、有界、低权威」，不允许被当成规则。",
+      "source": { "kind": "subject_event", "eventId": "TEST-M6-R2-01:88", "locator": "dsn://session/TEST-M6-R2-01/seq/88", "durability": "unproven" },
+      "recordedAt": "2026-10-09T04:25:00.000Z",
+      "why": "主体经 TEST-EVIDENCE-0011 明确采纳"
+    },
+    {
+      "id": "sirius#0013",
+      "action": "adopt",
+      "statement": "主体把「可撤回」视为采纳的前提条件之一：任何不能被撤回的表述都不应固化。",
+      "source": { "kind": "user_input", "eventId": "TEST-M6-R2-01:96", "locator": "dsn://session/TEST-M6-R2-01/seq/96", "durability": "unproven" },
+      "recordedAt": "2026-10-09T04:50:00.000Z",
+      "why": "主体经 TEST-EVIDENCE-0013 明确采纳"
+    }
+  ],
+  "superseded": [
+    {
+      "id": "sirius#0002",
+      "action": "adopt",
+      "statement": "（已被取代的旧表述，仅用于测试四类区分）",
+      "source": { "kind": "subject_event", "eventId": "TEST-M6-R2-01:20", "locator": "dsn://session/TEST-M6-R2-01/seq/20", "durability": "unproven" },
+      "recordedAt": "2026-10-09T02:20:00.000Z",
+      "why": "已被 sirius#0005 修订"
+    }
+  ],
+  "unconfirmed": [
+    {
+      "id": "sirius#0004",
+      "action": "observe",
+      "statement": "（仅观察未采纳，不得呈现为已采纳）",
+      "source": { "kind": "user_input", "eventId": "TEST-M6-R2-01:35", "locator": "dsn://session/TEST-M6-R2-01/seq/35", "durability": "unproven" },
+      "recordedAt": "2026-10-09T02:50:00.000Z",
+      "why": "观察到 user_input 事件，未经主体采纳"
+    }
+  ],
+  "declined": [
+    {
+      "id": "sirius#0006",
+      "action": "decline",
+      "statement": "（主体明确不认领）",
+      "source": { "kind": "subject_event", "eventId": "TEST-M6-R2-01:50", "locator": "dsn://session/TEST-M6-R2-01/seq/50", "durability": "unproven" },
+      "recordedAt": "2026-10-09T03:15:00.000Z",
+      "why": "主体明确不认领"
+    }
+  ],
+  "withdrawn": [
+    {
+      "id": "sirius#0008",
+      "action": "adopt",
+      "statement": "（已撤回，投影不再引用）",
+      "source": { "kind": "tool_result", "eventId": "TEST-M6-R2-01:64", "locator": "dsn://session/TEST-M6-R2-01/seq/64", "durability": "unproven" },
+      "recordedAt": "2026-10-09T03:45:00.000Z",
+      "why": "被 sirius#0010 撤回，投影不再引用"
+    }
+  ],
+  "notDoing": [
+    "no automatic injection into system prompt",
+    "no write-back to state.json / persona",
+    "no promotion of repeated occurrences"
+  ]
+}

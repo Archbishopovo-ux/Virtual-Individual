@@ -1,0 +1,66 @@
+/* Q17 standard R2 only: <core>/<expand>/<detail> presentation (schemes 1+2, no third option).
+ * Chromeless global toggle to the right of VI avatar; zero flow rows in #talk; Q5 hover-bar
+ * coexistence; native button keyboard semantics. Dark mode intentionally not added (Q10). */
+#win.win{position:relative;}
+
+/* Global control: quiet text buttons, no grey slot track or white pill track (locked Q17). */
+#win > .q17-global{
+  position:absolute;z-index:6;display:inline-flex;align-items:center;justify-content:space-between;gap:0;
+  margin:0;padding:0;border:0;background:transparent;box-sizing:border-box;
+  font:11px/1.2 var(--font-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif);
+  color:#6E6E74;user-select:none;
+}
+#win > .q17-global[hidden]{display:none!important;}
+#win .q17-global-btn{
+  appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#6E6E74;
+  font:inherit;font-size:11px;line-height:1.2;min-width:26px;min-height:24px;
+  padding:3px 6px;border-radius:999px;cursor:pointer;margin:0;
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+}
+#win .q17-global-btn:hover{background:rgba(20,20,22,.06);color:#141416;}
+#win .q17-global-btn:active{background:rgba(20,20,22,.10);}
+#win .q17-global-btn[aria-pressed="true"]{color:#B5030F;font-weight:600;background:rgba(181,3,15,.06);}
+#win .q17-global-btn[aria-pressed="true"]:hover{background:rgba(181,3,15,.10);color:#B5030F;}
+
+/* Segments: block wrappers with zero own margins so no new body rows are introduced. */
+#win .b .q17-seg{display:block;margin:0;padding-top:0;padding-bottom:0;}
+#win .b .q17-seg[hidden]{display:none!important;}
+#win .b .q17-seg-expand{padding-left:10px;border-left:2px solid rgba(20,20,22,.14);color:#2B2B30;}
+#win .b .q17-seg-detail{font-size:.93em;line-height:1.56;color:#4A4A52;}
+#win .b .q17-seg-detail .code-card{font-size:12px;}
+
+/* Q5 hover bar coexistence: single compact overlay row (never wraps down over bubble body, never flow). */
+#win .hover-bar{box-sizing:border-box;max-width:min(calc(100vw - 16px),100%);flex-wrap:nowrap;column-gap:2px;}
+#win .hover-bar:focus-within{opacity:1;visibility:visible;pointer-events:auto;}
+#win .hover-bar .hb-btn{flex:none;white-space:nowrap;}
+#win .hover-bar .q17-tier-btn{min-width:26px;min-height:24px;font-size:11px;padding:0 3px;}
+#win .hover-bar .q17-tier-btn[aria-pressed="true"]{color:#B5030F;font-weight:600;}
+@media (max-width: 360px) {
+  #win .hover-bar{column-gap:2px;padding-left:4px;padding-right:4px;}
+  #win .hover-bar .hb-btn{width:24px;height:24px;min-width:24px;}
+  #win .hover-bar .hb-btn.r2-hb-text,
+  #win .hover-bar .q17-tier-btn{width:auto;min-width:24px;padding:0 3px;font-size:11px;}
+  #win .hover-bar .hb-sep{margin-left:1px;margin-right:1px;}
+}
+
+/* Focus indicator: soft rounded ring (no harsh square outline), >=3:1 on white; Q16 spirit. */
+#win .q17-global-btn:focus-visible,
+#win .hover-bar .q17-tier-btn:focus-visible{
+  outline:none;background-color:rgba(20,20,22,.08);border-radius:6px;
+  box-shadow:0 0 0 2px rgba(181,3,15,.62);
+}
+@media (forced-colors: active) {
+  #win .q17-global-btn:focus-visible,
+  #win .hover-bar .q17-tier-btn:focus-visible{outline:2px solid ButtonText;outline-offset:1px;box-shadow:none;}
+}
+
+/* Q17 roleplay thought disclosure: white Seen theme, original drift/condense animation. */
+#win .b .q17-thought{display:inline-block;vertical-align:baseline;position:relative;isolation:isolate;appearance:none;border:0;background:none;color:#77706a;width:100%;min-height:25px;padding:0;margin:2px 0;text-align:left;font:inherit;line-height:1.56;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere}
+#win .b .q17-thought .thought-ink{color:transparent;text-shadow:0 0 5px #8f8376;filter:blur(2px)}
+#win .b .q17-thought[data-revealed="true"] .thought-ink{color:#4A4A52;text-shadow:none;filter:none}
+#win .b .q17-thought .thought-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#win .b .q17-thought[data-dust-canvas="1"] .thought-ink{opacity:var(--thought-ink,0)}
+#win .b .q17-thought:focus-visible{outline:2px solid #B5030F;outline-offset:2px}
+#win .b .q17-thought:disabled{cursor:default}
+#win .b .q17-rp-segment{display:contents}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){#win .b .q17-thought .thought-dust{display:none}#win .b .q17-thought[data-dust-canvas="1"] .thought-ink{opacity:1}}

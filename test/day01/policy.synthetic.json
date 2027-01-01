@@ -1,0 +1,29 @@
+{
+  "_note": "VI-DAY-01 合成 policy。仅用于机制回归，不含任何现役 Sirius 文本或调参。阈值由本文件决定，不代表现役取值。",
+  "_rule_note": "2026-10-20 结构对齐：合成 policy 的 gaps 里**不再有 rule 键** —— 现役 gapRule 是代码内硬编码映射，从不读 policy.temporal.gaps[].rule；候选 ruleFor 已同步改为内置表唯一来源。保留 rule 键会让人误以为那是一个真实配置面。若要做「配置面回归」，请在用例里临时构造对象（见 r1.mjs 的 R1-MIRROR-RULE），不要写回本文件。",
+  "_decoy_note": "decay.cross_day 是**诱饵**：若有人把跨日重标后的档位直接喂给 applyTemporalDecay，能量会从 40 变 55，测试立刻转红。现役 policy 没有这一条，所以诱饵不会改变真实行为。",
+  "fields": {
+    "能量": { "path": "resources.energy", "type": "number", "min": 0, "max": 100, "round": 1, "class": "fast" },
+    "计数": { "path": "resources.count", "type": "number", "min": 0, "max": 99, "round": 0, "class": "slow" },
+    "强度": { "path": "mood.intensity", "type": "number", "min": 0, "max": 100, "round": 1, "class": "fast" },
+    "场景": { "path": "scene", "type": "string", "class": "fast" },
+    "备注": { "path": "note", "type": "string", "class": "fast" }
+  },
+  "temporal": {
+    "timeZone": "Asia/Shanghai",
+    "sceneStaleAfterHours": 18,
+    "initialGap": "first_seen",
+    "gaps": [
+      { "maxHours": 0.0833, "label": "same_moment", "note": "刚刚还在说话" },
+      { "maxHours": 6, "label": "short_gap", "note": "同一段连续里隔了几小时" },
+      { "maxHours": 18, "label": "same_day", "note": "同一自然日" },
+      { "maxHours": 36, "label": "overnight", "note": "跨夜" },
+      { "label": "multi_day", "note": "多日断档" }
+    ],
+    "decay": {
+      "overnight": { "能量": { "delta": 20 } },
+      "multi_day": { "能量": { "set": 100 }, "强度": { "set": 0 } },
+      "cross_day": { "能量": { "delta": 15 } }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+import {createIndividual} from './create-individual.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import assert from 'node:assert/strict';
+const p=fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(),'vi-create-')));
+const a=createIndividual({parent:p,displayName:'Fixture A',persona:'Synthetic A',voice:'Neutral A',home:'Room A'});
+const b=createIndividual({parent:p,displayName:'Fixture B',persona:'Synthetic B',voice:'Neutral B',home:'Room B'});
+assert.notEqual(a.identity.id,b.identity.id);assert.notEqual(a.identity.sessionId,b.identity.sessionId);assert.notEqual(a.root,b.root);
+assert.equal(JSON.parse(fs.readFileSync(path.join(a.root,'identity-sessions.json'))).sessions.owner,a.identity.sessionId);
+assert.equal(JSON.parse(fs.readFileSync(path.join(b.root,'identity-sessions.json'))).sessions.owner,b.identity.sessionId);
+assert.equal(fs.readFileSync(path.join(a.root,'SOUL.md'),'utf8'),'Synthetic A\n');assert.equal(fs.readFileSync(path.join(b.root,'SOUL.md'),'utf8'),'Synthetic B\n');
+assert.throws(()=>createIndividual({parent:p,directoryName:a.identity.id,displayName:'Overwrite',persona:'A',voice:'B',home:'C'}),/EEXIST/);
+assert.throws(()=>createIndividual({parent:p,directoryName:'../escape',displayName:'Escape',persona:'A',voice:'B',home:'C'}),/VI_CREATION_INPUT/);
+assert(fs.existsSync(path.join(a.root,'creation.complete'))&&fs.existsSync(path.join(b.root,'creation.complete')));
+console.log('PASS independent factory A/B owner/session, private root, no overwrite, traversal refusal');

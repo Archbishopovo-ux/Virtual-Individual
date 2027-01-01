@@ -1,0 +1,18 @@
+# Individual runtime and local builds never belong to the source repository.
+**/target/
+**/node_modules/
+**/individuals/
+**/seen-hot/
+**/seen-webview2/
+**/seen-ball-webview2/
+**/seen-popup-webview2/
+**/launch-runs/
+**/host-home/
+**/core-runtime/
+*.exe
+*.dll
+*.pdb
+*.log
+.workbuddy/
+.env
+.env.*

@@ -1,0 +1,13 @@
+[package]
+name = "core-dsh-adapter"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+sirius-core-subject = { path = "../core/sirius-core-rust-restart/crates/sirius-core-subject" }
+
+[[bin]]
+name = "core-dsh-adapter"
+path = "src/main.rs"

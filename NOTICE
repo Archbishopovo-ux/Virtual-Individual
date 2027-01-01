@@ -1,0 +1,15 @@
+VI (Virtual Individual) — third-party attribution index
+
+First-party source licensing is described in LICENSE and LICENSE-SCOPE.md.
+
+Fish recall includes MIT-licensed material from Yuuyuko-uu/dsh-fish-memory
+and jieba dictionary/frequency data. The corresponding upstream notices,
+full license text, provenance and adaptation notes are included in
+packages/vi-fish-recall/NOTICE.md and packages/vi-fish-recall/vendor/fish-memory/.
+
+The source preview pins DeepSeek Harness and Rust/npm dependencies in lock
+files; it does not bundle installed SDK packages or compiled third-party
+binaries. Their own licenses and attribution obligations remain applicable.
+
+Brand marks and visual artwork are subject to the separate release scope in
+LICENSE-SCOPE.md. This informational notice does not modify any license.

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validatePreviewLaunchConfig} from '../scripts/vi-launch/lib/preview-launch-config.mjs';
+const runtime={node:'/fixture/node',cliPackage:'/fixture/sdk',coreExe:'/fixture/core.exe',desktopExe:'/fixture/desktop.exe'};
+const root='/fixture/subjects/vi-00000000-0000-0000-0000-000000000001';
+const route={provider:'deepseek-official',model:'deepseek-flash'};
+const config={schema:'vi-individual-launch-config/1',root,...runtime,model:{...route},modelChoices:[{...route}],memoryWorker:{...route,reasoningEffort:'off',maxTokens:2048},workbenchWorker:null,initiative:false};
+const validate=c=>validatePreviewLaunchConfig(c,{root,runtime,route});
+test('the exact first-use config can reopen its bound preview',()=>assert.equal(validate(config),true));
+for(const k of ['node','cliPackage','coreExe','desktopExe','root'])test('reject altered '+k,()=>assert.throws(()=>validate({...config,[k]:'/fixture/other'}),/VI_LOCAL_SUBJECT_CONFIG_SCOPE/));
+for(const [name,change] of Object.entries({model:{model:{...route,model:'deepseek-v4-pro'}},choices:{modelChoices:[route,{...route,model:'deepseek-v4-pro'}]},memory:{memoryWorker:{...config.memoryWorker,maxTokens:4096}},initiative:{initiative:true},workbench:{workbenchWorker:route},media:{media:{}},plugin:{providerPlugin:{path:'/fixture/outside'}}}))test('reject '+name,()=>assert.throws(()=>validate({...config,...change}),/VI_LOCAL_SUBJECT_CONFIG_SCOPE/));

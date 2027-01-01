@@ -1,0 +1,34 @@
+/* First-use connection gate is separate from original R2 DOM. */
+#vi-first-use-shell{width:100%;height:100%;position:relative}
+#vi-first-use-connect{position:absolute;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.24);border-radius:14px}
+#vi-first-use-connect section{width:100%;max-height:85%;overflow:auto;box-sizing:border-box;padding:20px;background:var(--surface-1);color:var(--ink);border:1px solid var(--line-strong);border-radius:14px;font-family:var(--font-ui)}
+#vi-first-use-connect h2{font-size:20px;margin:0 0 12px}
+#vi-first-use-connect p{font-size:13px;line-height:1.6;color:var(--ink-2);margin:0 0 16px}
+#vi-first-use-connect .first-use-route{width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface-2);color:var(--ink);margin:0 0 8px}
+#vi-first-use-connect .first-use-route[aria-pressed="true"]{border-color:var(--accent);outline:1px solid var(--accent)}
+#vi-first-use-connect small{display:block;line-height:1.5;color:var(--ink-2);margin-top:4px;overflow-wrap:anywhere}
+#vi-first-use-connect footer{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+#vi-first-use-connect footer button{min-height:40px;padding:0 12px;border:0;border-radius:9px;font:inherit;color:var(--ink);background:transparent}
+#vi-first-use-connect footer .first-use-primary{background:var(--accent);color:var(--on-accent)}
+#vi-first-use-connect button:disabled{opacity:.45}
+
+
+/* Connection management uses the same restrained Seen tokens as the first-use gate. */
+#vi-connection-page{width:100%;height:100vh;box-sizing:border-box;display:grid;place-items:center;padding:24px;overflow:auto;background:var(--surface-1,#fff);color:var(--ink,#252525);font-family:var(--font-ui,system-ui,sans-serif);border-radius:14px}
+#vi-connection-page .connection-card{width:100%;box-sizing:border-box;max-width:380px;padding:22px;border:1px solid var(--line-strong,#e5e2df);border-radius:14px;background:var(--surface-1,#fff);color:var(--ink,#252525)}
+#vi-connection-page h2{font-size:20px;line-height:1.4;margin:0 0 12px;font-weight:650}
+#vi-connection-page p{font-size:13px;line-height:1.65;color:var(--ink-2,#716d68);margin:0 0 14px;overflow-wrap:anywhere}
+#vi-connection-page .connection-field{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:550;margin:20px 0 18px}
+#vi-connection-page input{width:100%;min-height:44px;box-sizing:border-box;border:1px solid var(--line-strong,#e5e2df);border-radius:10px;padding:8px 12px;background:var(--surface-2,#f4f3f2);color:var(--ink,#252525);font:inherit}
+#vi-connection-page footer{display:flex;flex-direction:column;gap:8px}
+#vi-connection-page footer button{width:100%;min-height:42px;padding:8px 12px;box-sizing:border-box;border:0;border-radius:10px;white-space:normal;font:inherit;font-size:14px;font-weight:550;cursor:pointer}
+#vi-connection-page .connection-primary{background:var(--accent,#c40012);color:var(--on-accent,#fff)}
+#vi-connection-page .connection-secondary{background:transparent;color:var(--ink-2,#716d68)}
+#vi-connection-page button:disabled{opacity:.45;cursor:not-allowed}
+#vi-connection-page :focus-visible{outline:2px solid var(--accent-ring,#c40012);outline-offset:2px}
+
+#vi-connection-page .connection-draft{box-sizing:border-box;width:100%;min-height:160px;padding:12px;resize:none;border:1px solid var(--line-strong,#e5e2df);border-radius:10px;background:var(--surface-2,#f4f3f2);color:var(--ink,#252525);font:inherit;margin-bottom:16px}
+
+#vi-connection-background{position:absolute;inset:0;overflow:hidden;border-radius:14px}
+#vi-connection-page{position:absolute;inset:0;z-index:10000;background:rgba(0,0,0,.24);height:100%;padding:24px}
+#vi-connection-page .connection-card{box-shadow:0 8px 30px rgba(0,0,0,.10)}
