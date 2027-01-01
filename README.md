@@ -1,50 +1,80 @@
-# VI (Virtual Individual) — 0.1.0 Developer Preview
+<!-- VI developer preview -->
+<p align="center">
+  <img src="docs/media/vi-logo.png" alt="VI logo" width="64" height="64">
+</p>
 
-[简体中文](README.zh-CN.md) · Source-available · Windows x64
+<h1 align="center">Virtual Individual</h1>
 
-VI is a local environment for creating, cultivating and migrating independent virtual individuals. The product research goals are proactive perception, semantic understanding, and extended dialogue. Workbench execution is independent of conversation; the first conversation does not require a task. This is a developer preview, not a stable end-user release. Synthetic lifecycle tests establish isolation and recovery, not actual model intelligence, consciousness, or long-context accuracy.
+<p align="center"><strong>A virtual existence, with a continuity of its own.</strong></p>
 
-## Windows development build
+<p align="center">
+  <a href="https://github.com/Archbishopovo-ux/Virtual-Individual/releases/tag/v0.1.0-dev-preview.1"><img alt="Release: developer preview 1" src="https://img.shields.io/badge/release-0.1.0--dev.preview.1-B5030F"></a>
+  <img alt="Windows x64" src="https://img.shields.io/badge/platform-Windows%20x64-141416">
+  <img alt="Rust" src="https://img.shields.io/badge/Rust-Dioxus-141416">
+  <a href="LICENSE"><img alt="MITNC 1.1" src="https://img.shields.io/badge/license-MITNC%201.1-141416"></a>
+</p>
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
-Prerequisites: 64-bit Windows, Node ^24.22.3 (tested with 24.22.3 and 24.24.0), npm, Rust 1.85.1 (MSVC toolchain), MSVC build tools, WebView2 Runtime. The DSH package is pinned to 0.4.1-alpha.1. Use physical, canonical paths for Node and the runtime files, not junction aliases; the launcher rejects noncanonical or hard-linked executable paths. Install the pinned SDK separately; no production profile or existing individual's credentials are needed. Cargo.lock files must remain unchanged. Do not attach a real account for synthetic testing.
+VI is a local-first environment for creating, cultivating and migrating virtual individuals. Its starting point is the continuity of an individual, rather than a task. Conversation can have meaning in its own right; a workbench may be an additional capability.
+
+Our research focuses on **proactive perception**, **semantic understanding**, and **extended dialogue**. VI simulates individual continuity without making claims about subjective consciousness.
+
+<p align="center">
+  <img src="docs/media/seen-standard-preview.png" alt="Seen standard window, empty-state visual preview" width="285">
+  <br><sub>Seen standard window · rendered offline visual fixture (Chinese UI)</sub>
+</p>
+
+## Developer preview · 2027.01.01
+
+This is our first public, source-available developer preview. It includes the standard desktop window, independent core and Host integration, first-use connection and adoption, continuity and selected migration mechanisms. It is deliberately a lightweight starting point, not a complete general-purpose VI or a production installer.
+
+| Included in this preview | In research or development |
+| --- | --- |
+| Windows x64 source build and launch | Stable installer and broader platform support |
+| DeepSeek account sign-in or API Key | Broader provider compatibility |
+| Local individual roots and conversation history | Comprehensive individual continuity and cognitive-inertia evaluation |
+| Standard Seen window and synthetic regression tests | Full Subject–Inter–World architecture acceptance |
+
+[Release notes](RELEASE-NOTES.md) · [Download source snapshot](https://github.com/Archbishopovo-ux/Virtual-Individual/releases/tag/v0.1.0-dev-preview.1)
+
+## Getting started
+
+**Requirements:** Windows x64, Node 24.x (24.22.3 or later), npm, Rust 1.85.1 with MSVC build tools, and WebView2 Runtime.
+
+From the source directory in PowerShell:
 
 ```powershell
 npm --prefix sdk ci --ignore-scripts --no-audit --no-fund
 $env:CARGO_TARGET_DIR = Join-Path (Get-Location) 'build'
 cargo build --locked --manifest-path native/vi-core-rust/adapter/Cargo.toml
 cargo build --locked --features desktop --manifest-path packages/vi-standard-window/Cargo.toml --bin vi-standard-window
-rustc --edition=2021 test/connection-window.rs -o build/synthetic-window.exe
-$env:VI_R24_STUB = (Resolve-Path build/synthetic-window.exe).Path
-node --test test/connection.test.mjs test/vi-first-use-window.test.mjs test/vi-adoption-window.test.mjs test/vi-adoption.test.mjs test/session-log-privacy.test.mjs test/migration-workbench.test.mjs test/vi-specialty-bench.test.mjs
-cargo test --locked --manifest-path packages/vi-standard-window/Cargo.toml --test first_use_view --test adoption_view
-$cli = (Resolve-Path sdk/node_modules/@deepseek-ai/dsh).Path
-node test/connection-live.mjs $cli
-node test/connection-entry.mjs $cli (Resolve-Path build/debug/core-dsh-adapter.exe).Path
-```
-
-The last two tests use the real DSH carrier with synthetic responses and no real model credentials. Windows tests are not evidence for other platforms. Model requests in these tests are intercepted; do not substitute a real provider key. A real first-use launch requires an explicit independent profile and runtime manifest (with SHA256 pins for Node, DSH manifest and both executables), plus authorized route settings; this candidate does not provide a public installer, a configured account or a ready-to-use model. The sole lifecycle entry is `node scripts/vi-launch/launch-individual.mjs`; the development `--first-use` workflow is exercised by `test/connection-entry.mjs` in a new isolated root.
-
-## Boundaries
-
-`native/vi-core-rust` and `packages/vi-core` contain the core and host bridge; `scripts/vi-launch` owns individual lifecycle; `packages/vi-standard-window` owns the standard desktop window; `packages/vi-continuity` and related packages provide memory and migration support. Historical compatibility names and persisted schema identifiers are retained to avoid breaking recovery and role expression behavior. Do not share individual roots, credentials, memory or session data with another individual.
-
-## License
-
-First-party VI materials in this source distribution: MIT + No Capture (MITNC-1.1), see LICENSE. This is a restricted source-available license, not an OSI-approved open-source license. Third-party code and dictionary notices remain applicable. Brand marks and artwork are separately governed; see LICENSE-SCOPE.md. The distribution scope applies to this released snapshot only; follow the license and preserve third-party notices.
-
-
-## Start the Windows source preview after building
-
-After installing the pinned SDK and compiling the two executables as above, start from the source directory:
-
-```powershell
 node scripts/vi-launch/start-local.mjs
 ```
 
-This prepares a separate `%LOCALAPPDATA%\VI-0.1.0-preview` runtime; it does not migrate or overwrite an existing VI or another individual's files. The first-use window asks for explicit connection authorization before opening the conversation window. Sign-in alone sends no message. Choose official DeepSeek account sign-in (recommended) or API Key. Account sign-in uses DSH’s official browser authorization flow and the individual’s local credential store; no account is bundled. The software is free to adopt; inference may cost money under the provider's own terms. This preview does not include credentials, a free inference allowance, or a bundled third-party installer. It works with the existing launcher; it is not a second runtime.
+The first launch creates an independent local preview profile and opens the connection screen. Choose official DeepSeek account sign-in or an API Key. Sign-in itself sends no conversation message. Adoption is free; model inference is subject to the provider's actual usage charges.
 
-If you built elsewhere, pass `--build-dir <directory containing both executables>`. If you intentionally installed the pinned SDK in a separate physical location, pass `--sdk-package <absolute DSH package directory>`. `--data-root <new folder>` keeps the preview isolated. `--prepare-only` validates and creates the manifest offline without opening a window. On later starts the sole existing individual reopens. `--new` explicitly starts another adoption; `--individual <id>` is required when choosing among multiple individuals. Existing preview roots and their runtime/route settings are never automatically overwritten; if a newer source distribution changes the launcher, use a separate preview data root or a verified migration path.
+[Full developer guide and tests](docs/DEVELOPER-GUIDE.md) · [Privacy and connection details](docs/DEVELOPER-GUIDE.md#local-privacy-and-connection-limits)
 
-## Local privacy and connection limits
+**Privacy:** inference is provided by the connected service, not performed locally. The selected provider receives messages and relevant context. The pinned DSH credential store is local YAML rather than an encrypted vault; prefer a dedicated, revocable credential and keep your individual directory private. This preview has no enabled workbench or autonomous initiative by default.
 
-The official DeepSeek route sends your message and the conversation/memory context needed for the response to the selected provider. Disabling the separate DSH session-log contributor does not make inference local or prevent the provider from receiving normal context. Review the provider's data and billing terms before connecting. The pinned DSH file credential provider stores the API key or account grant in the individual's host-home/.credentials.yaml as a local YAML value, not an encrypted vault. Protect the individual directory, do not synchronize or share it, and use a dedicated revocable key for a preview. Separate application identities are not protection against other programs running as the same OS user. No production credential or external-user privacy assessment has been completed. The preview has no enabled workbench or autonomous initiative by default.
+## Architecture
+
+| Layer | Responsibility |
+| --- | --- |
+| **Seen** | Desktop window, presentation and interaction |
+| **Host** | Model connection and runtime lifecycle |
+| **Core** | Individual continuity, state, memory and migration |
+
+The layers are intended to evolve independently through explicit interfaces. The longer-term Core design is organized around Subject, Inter and World; complete implementation and acceptance remain research work.
+
+## Verification
+
+The pinned release passed **373 automated tests** on Windows (279 Node + 94 Rust), with two documented skips and no failures. Eight real DSH carrier scenarios used synthetic responses and no paid inference. These tests verify the covered engineering paths, rather than general model intelligence or real-account compatibility.
+
+Reproducible issue reports and engineering feedback are welcome via [GitHub Issues](https://github.com/Archbishopovo-ux/Virtual-Individual/issues).
+
+## License and identity
+
+First-party source in this snapshot is licensed under [MIT + No Capture 1.1 (MITNC-1.1)](LICENSE), a restricted source-available license. Third-party components retain their own licenses. **VI and Seen trademark rights are reserved.** See [distribution scope](LICENSE-SCOPE.md) and [notices](NOTICE).
+
+Private individuals, their memories, personal data, private assets and model weights are not included.
